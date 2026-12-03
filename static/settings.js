@@ -2,7 +2,11 @@ import { parseFeed, buildModel, computeAwards, mergeConfig, DEFAULT_CONFIG } fro
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const toHex = (c) => (c && /^#?[0-9a-f]{6}$/i.test(c) ? (c.startsWith('#') ? c : '#' + c) : '#cccccc');
+const toHex = (c) => {
+  if (!c || !/^#?[0-9a-f]{6}$/i.test(c)) return '#cccccc';
+  if (c.startsWith('#')) return c;
+  return '#' + c;
+};
 
 let cfg = mergeConfig({});
 let store = null;   // parsed feed
@@ -91,7 +95,9 @@ function renderRankAwards() {
     const a = cfg.rankAwards[+tr.dataset.i];
     tr.querySelectorAll('input').forEach((el) => {
       el.oninput = el.onchange = () => {
-        a[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? +el.value : el.value;
+        if (el.type === 'checkbox') a[el.dataset.k] = el.checked;
+        else if (el.type === 'number') a[el.dataset.k] = +el.value;
+        else a[el.dataset.k] = el.value;
         refresh();
       };
     });
@@ -117,7 +123,8 @@ function renderCustom() {
     tr.querySelectorAll('input,select').forEach((el) => {
       el.oninput = el.onchange = () => {
         if (el.tagName === 'SELECT') a.teamIds = [...el.selectedOptions].map((o) => o.value);
-        else a[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+        else if (el.type === 'checkbox') a[el.dataset.k] = el.checked;
+        else a[el.dataset.k] = el.value;
         refresh();
       };
     });
@@ -199,7 +206,7 @@ async function afterFeedChange(r) {
 }
 $('btn-download').onclick = async () => {
   $('feed-msg').textContent = '下載中…';
-  afterFeedChange(await fetch('/api/download', { method: 'POST' }));
+  await afterFeedChange(await fetch('/api/download', { method: 'POST' }));
 };
 $('upload').onchange = async () => {
   const f = $('upload').files[0];
@@ -207,16 +214,14 @@ $('upload').onchange = async () => {
   const fd = new FormData();
   fd.append('file', f);
   $('feed-msg').textContent = '上傳中…';
-  afterFeedChange(await fetch('/api/upload', { method: 'POST', body: fd }));
+  await afterFeedChange(await fetch('/api/upload', { method: 'POST', body: fd }));
 };
 $('btn-clear-logo').onclick = async () => {
   await fetch('/api/logo-cache/clear', { method: 'POST' });
   $('feed-msg').innerHTML = '<span class="toast">已清除 logo 快取</span>';
 };
 
-(async () => {
-  cfg = mergeConfig(await (await fetch('/api/config')).json());
-  await loadStatus();
-  await loadFeed();
-  renderAll();
-})();
+cfg = mergeConfig(await (await fetch('/api/config')).json());
+await loadStatus();
+await loadFeed();
+renderAll();
