@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滾榜設定</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="settings">
+<div class="settings-wrap">
+  <h1>滾榜設定</h1>
+  <div class="sub">設定會存在伺服器的 <code>data/config.json</code>。存檔後，在滾榜頁按 <b>R</b> 重新載入。 · <a href="/" style="color:#9cc3ff">開啟滾榜頁</a></div>
+
+  <section>
+    <h2>資料來源</h2>
+    <div id="feed-status" class="hint"></div>
+    <button id="btn-download" class="primary">從 DomJudge 重新下載 event-feed</button>
+    <label>或上傳 ndjson：<input type="file" id="upload" accept=".ndjson,.json,.txt"></label>
+    <button id="btn-clear-logo">清除 logo 快取</button>
+    <div id="feed-msg" class="hint"></div>
+  </section>
+
+  <section>
+    <h2>顯示</h2>
+    <label>標題 <input type="text" id="title" size="40" placeholder="空白 = 使用競賽名稱"></label><br>
+    <label>封榜時間(分鐘) <input type="number" id="freezeOverrideMinutes" min="0" placeholder="預設"></label>
+    <span class="hint" id="freeze-hint"></span><br>
+    <label>揭曉閃爍時間(ms) <input type="number" id="revealDelay" min="0" step="100"></label>
+    <label>移動動畫時間(ms) <input type="number" id="moveDuration" min="0" step="100"></label>
+    <label>按 J 快轉至第 <input type="number" id="jumpRank" min="1"> 名</label><br>
+    <label><input type="checkbox" id="showLogos"> 顯示單位 logo</label>
+    <label><input type="checkbox" id="showOrganization"> 顯示單位名稱</label>
+  </section>
+
+  <section>
+    <h2>參賽群組</h2>
+    <div class="hint">勾選要列入記分板的群組。都不勾 = 所有非隱藏群組。</div>
+    <div class="checks" id="groups"></div>
+  </section>
+
+  <section>
+    <h2>名次獎項</h2>
+    <div class="hint">依「最終名次」頒發（並列同名次者都會得獎，0 題的隊伍不會得獎）。勾選「彈出」的獎項會在滾榜時該隊定案後顯示頒獎畫面。</div>
+    <table class="grid" id="rank-awards"></table>
+    <p>
+      <button id="add-rank">＋ 新增名次獎項</button>
+      <button id="preset-icpc">套用 ICPC 獎牌（金/銀/銅各 4）</button>
+      <button id="preset-top3">套用 冠軍/亞軍/季軍</button>
+    </p>
+  </section>
+
+  <section>
+    <h2>首解 (First to Solve)</h2>
+    <label><input type="checkbox" id="fs-markCells"> 在記分板上標示首解格子（★ 深綠色）</label><br>
+    <label><input type="checkbox" id="fs-popup"> 隊伍定案時在頒獎畫面顯示首解獎</label>
+    <label>獎項名稱 <input type="text" id="fs-name" size="10"></label>
+    <div class="hint" id="fs-list"></div>
+  </section>
+
+  <section>
+    <h2>群組獎項</h2>
+    <div class="hint">為勾選的群組頒發「群組名稱 + 後綴」獎項，例如「高中組 第一名」。</div>
+    <div class="checks" id="gw-groups"></div>
+    <label>每組前 <input type="number" id="gw-count" min="1"> 名</label>
+    <label>後綴 <input type="text" id="gw-suffix" size="10"></label>
+    <label>顏色 <input type="color" id="gw-color"></label>
+    <label><input type="checkbox" id="gw-popup"> 彈出</label>
+  </section>
+
+  <section>
+    <h2>自訂獎項</h2>
+    <div class="hint">指定隊伍頒發特別獎（例如最佳女子隊、最佳新人獎）。按住 Ctrl 可多選隊伍。</div>
+    <table class="grid" id="custom-awards"></table>
+    <p><button id="add-custom">＋ 新增自訂獎項</button></p>
+  </section>
+
+  <section>
+    <h2>預覽：最終排名與獎項</h2>
+    <div class="hint">⚠ 此表包含封榜後的真實結果，請勿投影。</div>
+    <button id="btn-preview">顯示 / 隱藏</button>
+    <table class="grid preview hidden" id="preview" style="display:none"></table>
+  </section>
+</div>
+<div class="savebar">
+  <button class="primary" id="btn-save">儲存設定</button>
+  <button class="danger" id="btn-reset">還原預設</button>
+  <span id="save-msg"></span>
+</div>
+<script type="module" src="/static/settings.js"></script>
+</body>
+</html>

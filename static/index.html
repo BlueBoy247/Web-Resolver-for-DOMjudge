@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滾榜</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="resolver">
+  <header id="top">
+    <div class="title" id="title">載入中…</div>
+    <div class="status" id="status"></div>
+  </header>
+  <div id="colhead" class="row head"></div>
+  <main id="viewport">
+    <div id="board"></div>
+  </main>
+
+  <div id="award" class="overlay hidden">
+    <div class="award-card">
+      <img id="award-logo" alt="">
+      <div class="award-rank" id="award-rank"></div>
+      <div class="award-team" id="award-team"></div>
+      <div class="award-org" id="award-org"></div>
+      <div class="award-list" id="award-list"></div>
+    </div>
+  </div>
+
+  <div id="message" class="overlay hidden"><div class="msg-card" id="message-text"></div></div>
+
+  <div id="help" class="overlay hidden">
+    <div class="msg-card help">
+      <h2>操作說明</h2>
+      <table>
+        <tr><td>→ / ↓ / 空白 / Enter</td><td>下一步</td></tr>
+        <tr><td>← / ↑ / Backspace</td><td>上一步</td></tr>
+        <tr><td>Home / End</td><td>回到開頭 / 跳到結尾</td></tr>
+        <tr><td>J</td><td>快轉到游標抵達設定的名次</td></tr>
+        <tr><td>F</td><td>全螢幕</td></tr>
+        <tr><td>I</td><td>顯示 / 隱藏步數資訊</td></tr>
+        <tr><td>R</td><td>重新載入資料與設定</td></tr>
+        <tr><td>S</td><td>開啟設定頁</td></tr>
+        <tr><td>? / H</td><td>顯示 / 關閉此說明</td></tr>
+      </table>
+    </div>
+  </div>
+  <script type="module" src="/static/resolver.js"></script>
+</body>
+</html>
