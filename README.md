@@ -4,7 +4,7 @@
 
 ## 安裝與啟動
 
-需要 Python 3.10+。
+建議使用 Python 3.11+。
 
 ```powershell
 py -3 -m venv .venv
