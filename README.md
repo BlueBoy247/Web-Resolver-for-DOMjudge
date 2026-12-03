@@ -79,3 +79,6 @@ copy .env.example .env      # 然後編輯 .env
 ```
 
 這會產生一份假的 `data/event-feed.ndjson`（40 隊、11 題），直接開啟滾榜頁就能看到效果。
+
+## 生成式 AI 使用聲明
+本專案主要與 Claude Code 和 Copilot 協作，並由開發者進行審查與修改。
